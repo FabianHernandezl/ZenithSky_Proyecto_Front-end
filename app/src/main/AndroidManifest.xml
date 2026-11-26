@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Necesario para consumir la API -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Android 17 (API 37): acceso a red local (la API en 10.0.2.2 / IP de la PC) -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+
+    <!--
+        usesCleartextTraffic="true" permite HTTP (sin S) hacia la API local (10.0.2.2).
+        Si dejan la API solo en HTTPS con el certificado de desarrollo, el emulador lo rechaza.
+
+    -->
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="ZenithSky"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="true"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar"
+        tools:targetApi="37">
+
+        <!-- 1. Panel principal: inicia aquí (sin login) -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 2-7. Resto de Activities, comunicadas por Intent -->
+        <activity android:name=".AirportListActivity" android:exported="false" />
+        <activity android:name=".AirportFormActivity" android:exported="false" />
+        <activity android:name=".AirlineListActivity" android:exported="false" />
+        <activity android:name=".AirlineFormActivity" android:exported="false" />
+        <activity android:name=".AirplaneListActivity" android:exported="false" />
+        <activity android:name=".AirplaneFormActivity" android:exported="false" />
+    </application>
+</manifest>
